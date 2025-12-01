@@ -64,9 +64,8 @@ class _MainShellState extends State<MainShell> {
   }
 }
 
-//////////////////////////////////////////////////////
-//                 HOME PAGE (UNCHANGED)
-//////////////////////////////////////////////////////
+
+//                 HOME PAGE 
 
 class HomePage extends StatelessWidget {
   final List<Map<String, Object>> transactions = const [
@@ -187,9 +186,9 @@ class ActionCard extends StatelessWidget {
   }
 }
 
-//////////////////////////////////////////////////////
-//           NEW MONTHLY REPORT PAGE (PAGE 2)
-//////////////////////////////////////////////////////
+
+//           MONTHLY REPORT PAGE 
+
 
 class MonthlyReportPage extends StatelessWidget {
   @override
@@ -288,9 +287,7 @@ class MonthlyReportPage extends StatelessWidget {
   }
 }
 
-//////////////////////////////////////////////////////
-//                UPDATED PROFILE PAGE
-//////////////////////////////////////////////////////
+//                  PROFILE PAGE
 
 class ProfilePage extends StatelessWidget {
   @override
