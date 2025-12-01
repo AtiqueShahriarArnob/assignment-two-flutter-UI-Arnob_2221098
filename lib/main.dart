@@ -64,7 +64,10 @@ class _MainShellState extends State<MainShell> {
   }
 }
 
-/// ----------------- HOME PAGE -----------------
+//////////////////////////////////////////////////////
+//                 HOME PAGE (UNCHANGED)
+//////////////////////////////////////////////////////
+
 class HomePage extends StatelessWidget {
   final List<Map<String, Object>> transactions = const [
     {"title": "Netflix Subscription", "subtitle": "Entertainment · Today", "amount": "-\$15.99", "icon": Icons.movie},
@@ -84,7 +87,6 @@ class HomePage extends StatelessWidget {
         header(),
         SizedBox(height: 20),
 
-        // Balance card with light green color
         Container(
           width: double.infinity,
           padding: EdgeInsets.all(18),
@@ -110,7 +112,6 @@ class HomePage extends StatelessWidget {
 
         SizedBox(height: 20),
 
-        // Action buttons row
         Row(children: [
           Expanded(child: ActionCard(icon: Icons.coffee_outlined, label: 'Coffee')),
           SizedBox(width: 10),
@@ -123,7 +124,6 @@ class HomePage extends StatelessWidget {
         Text('Recent Transactions', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16)),
         SizedBox(height: 8),
 
-        // Transactions list
         Container(
           decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(12)),
           child: Column(
@@ -187,72 +187,118 @@ class ActionCard extends StatelessWidget {
   }
 }
 
-/// ----------------- MONTHLY SPENDING REPORT PAGE -----------------
-class MonthlyReportPage extends StatelessWidget {
-  final List<Map<String, Object>> spending = const [
-    {"label": "Netflix", "amount": 15.99, "color": Colors.red},
-    {"label": "Coffee", "amount": 5.50, "color": Colors.orange},
-    {"label": "Grocery", "amount": 45.80, "color": Colors.green},
-    {"label": "Amazon", "amount": 120.45, "color": Colors.blue},
-    {"label": "Misc", "amount": 25.00, "color": Colors.purple},
-  ];
+//////////////////////////////////////////////////////
+//           NEW MONTHLY REPORT PAGE (PAGE 2)
+//////////////////////////////////////////////////////
 
+class MonthlyReportPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    final purple = Color(0xFF6C5CE7);
+
     return SingleChildScrollView(
       padding: EdgeInsets.all(16),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text('Monthly Spending Report', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
-        SizedBox(height: 16),
-
-        Text('Spending Breakdown', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
-        SizedBox(height: 12),
-
-        Column(
-          children: spending.map((item) {
-            final label = item['label'] as String;
-            final amount = item['amount'] as double;
-            final color = item['color'] as Color;
-            return Padding(
-              padding: const EdgeInsets.symmetric(vertical: 6),
-              child: Row(
-                children: [
-                  Container(width: 80, child: Text(label)),
-                  Expanded(
-                    child: Container(
-                      height: 20,
-                      decoration: BoxDecoration(
-                        color: color,
-                        borderRadius: BorderRadius.circular(6),
-                      ),
-                      child: FractionallySizedBox(
-                        alignment: Alignment.centerLeft,
-                        widthFactor: amount / 200, // scale bars by 200 max
-                        child: Container(),
-                      ),
-                    ),
-                  ),
-                  SizedBox(width: 8),
-                  Text('\$${amount.toStringAsFixed(2)}'),
-                ],
-              ),
-            );
-          }).toList(),
+        
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Row(children: [
+              CircleAvatar(radius: 20, backgroundImage: AssetImage('assets/images/99935.jpg')),
+              SizedBox(width: 10),
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text('Welcome back,', style: TextStyle(fontSize: 12, color: Colors.black54)),
+                SizedBox(height: 4),
+                Text('STUDENT NAME', style: TextStyle(fontWeight: FontWeight.bold)),
+              ]),
+            ]),
+            IconButton(icon: Icon(Icons.notifications_none), onPressed: () {})
+          ],
         ),
-        SizedBox(height: 80),
+
+        SizedBox(height: 20),
+
+        Container(
+          padding: EdgeInsets.all(18),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('Monthly Spending Report', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+            SizedBox(height: 14),
+            Text('Total Expenses (Last 30 days)', style: TextStyle(fontSize: 12, color: Colors.black54)),
+            SizedBox(height: 6),
+            Row(
+              children: [
+                Text(
+                  "-\$1270.00",
+                  style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold, color: Colors.red),
+                ),
+                SizedBox(width: 10),
+                Container(
+                  padding: EdgeInsets.symmetric(vertical: 4, horizontal: 8),
+                  decoration: BoxDecoration(color: Colors.red.shade50, borderRadius: BorderRadius.circular(6)),
+                  child: Text("↑ 12% from last month", style: TextStyle(color: Colors.red, fontSize: 12)),
+                ),
+              ],
+            ),
+          ]),
+        ),
+
+        SizedBox(height: 26),
+        Text("Spending Breakdown", style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
+        SizedBox(height: 14),
+
+        breakdownRow("Food & Drink", 450, 0.35, Colors.red),
+        breakdownRow("Shopping", 320, 0.25, Colors.blue),
+        breakdownRow("Housing", 280, 0.22, Colors.amber),
+        breakdownRow("Transport", 150, 0.12, Colors.green),
+        breakdownRow("Other", 70, 0.06, Colors.purple),
+
+        SizedBox(height: 80)
+      ]),
+    );
+  }
+
+  Widget breakdownRow(String label, double amount, double percent, Color color) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(label, style: TextStyle(fontSize: 13)),
+            Text("\$${amount.toStringAsFixed(2)} (${(percent * 100).toStringAsFixed(0)}%)",
+                style: TextStyle(fontSize: 12, color: Colors.black54)),
+          ],
+        ),
+        SizedBox(height: 6),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(8),
+          child: LinearProgressIndicator(
+            value: percent,
+            minHeight: 10,
+            color: color,
+            backgroundColor: color.withOpacity(0.2),
+          ),
+        )
       ]),
     );
   }
 }
 
-/// ----------------- PROFILE PAGE -----------------
+//////////////////////////////////////////////////////
+//                UPDATED PROFILE PAGE
+//////////////////////////////////////////////////////
+
 class ProfilePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final purple = Color(0xFF6C5CE7);
     return SingleChildScrollView(
       padding: EdgeInsets.symmetric(horizontal: 16, vertical: 18),
       child: Column(crossAxisAlignment: CrossAxisAlignment.center, children: [
+        
         Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
           Row(children: [
             CircleAvatar(radius: 20, backgroundImage: AssetImage('assets/images/99935.jpg')),
@@ -265,11 +311,10 @@ class ProfilePage extends StatelessWidget {
           ]),
           IconButton(icon: Icon(Icons.notifications_none), onPressed: () {})
         ]),
-        SizedBox(height: 12),
 
+        SizedBox(height: 12),
         Text('User Profile', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 18)),
         SizedBox(height: 12),
-
         CircleAvatar(radius: 36, backgroundImage: AssetImage('assets/images/99935.jpg')),
         SizedBox(height: 12),
 
@@ -288,11 +333,16 @@ class ProfilePage extends StatelessWidget {
             Text('Bio / Story', style: TextStyle(fontWeight: FontWeight.w600)),
             SizedBox(height: 8),
             Text(
-              "Hi, I'm Md. Atique Shahriar Arnob, a final year student at IUB. I enjoy learning Flutter, building apps, and exploring new technologies to improve my skills.",
+              "Hi, I'm Md. Atique Shahriar Arnob, a final year student at IUB.\n"
+              "I'm passionate about mobile app development and especially enjoy working with Flutter. "
+              "I love learning new technologies, solving problems, and building modern UI designs.\n\n"
+              "Outside academics, I enjoy watching movies, coding side projects, and exploring new ideas "
+              "that can help me grow both personally and professionally.",
               style: TextStyle(color: Colors.black54, fontSize: 13),
             ),
           ]),
         ),
+
         SizedBox(height: 140),
       ]),
     );
